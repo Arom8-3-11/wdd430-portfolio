@@ -18,9 +18,9 @@ Open [http://localhost:3000](http://localhost:3000). The greeting endpoint is av
 
 ## Deployment
 
-Deploy this repository through Vercel, disable Deployment Protection so graders can access it, then replace the placeholder below with the public deployment URL.
+This project is deployed on Vercel. Confirm Deployment Protection is disabled so graders can access it without signing in.
 
-**Vercel URL:** Add your public deployment URL after deploying.
+**Vercel URL:** [https://wdd430-portfolio-9hmgmg3um-arom8-11-3.vercel.app](https://wdd430-portfolio-9hmgmg3um-arom8-11-3.vercel.app)
 
 ## App Router questions
 

@@ -2,18 +2,18 @@ import ProjectList from "@/components/ProjectList";
 
 const projects = [
   {
-    title: "Portfolio Website",
+    title: "WDD430 Portfolio",
     description:
       "A responsive portfolio built with the Next.js App Router, reusable server components, and a dedicated About page.",
     technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
     link: "https://github.com/Arom8-3-11/wdd430-portfolio",
   },
   {
-    title: "Hello API Endpoint",
+    title: "Galaci Studios Photography Portfolio",
     description:
-      "A small Next.js route handler that returns a JSON greeting from the app's API layer.",
-    technologies: ["Next.js", "TypeScript", "Route Handlers"],
-    link: "https://github.com/Arom8-3-11/wdd430-portfolio/tree/main/app/api/hello",
+      "A multi-page photography portfolio featuring nature photography, with home, portfolio, and contact pages.",
+    technologies: ["HTML", "CSS", "JavaScript"],
+    link: "https://github.com/Arom8-3-11/wdd231/tree/main/final",
   },
 ];
 
