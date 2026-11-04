@@ -20,12 +20,18 @@ Open [http://localhost:3000](http://localhost:3000). The greeting endpoint is av
 
 This project is deployed on Vercel. Confirm Deployment Protection is disabled so graders can access it without signing in.
 
-**Vercel URL:** [https://wdd430-portfolio-9hmgmg3um-arom8-11-3.vercel.app](https://wdd430-portfolio-9hmgmg3um-arom8-11-3.vercel.app)
+**Vercel URL:** [https://wdd430-portfolio-nine-theta.vercel.app](https://wdd430-portfolio-nine-theta.vercel.app)
 
-## App Router questions
 
-**What is the purpose of `app/layout.tsx`?**  
-It defines the shared root UI for routes in the App Router, including the HTML document, metadata, global styles, and components such as the site header and footer. Its `children` render the active page inside that shared structure.
 
-**Why use Server Components for these components?**  
-Server Components are a good fit because the pages display content without browser-only state or interaction. They can render on the server, keep client-side JavaScript smaller, and still compose together as reusable React components.
+
+
+
+
+<!-- ## App Router questions -->
+
+<!-- **What is the purpose of `app/layout.tsx`?**   -->
+app/layout.tsx defines the shared root UI for routes in the App Router, including the HTML document, metadata, global styles, and components like the site header/footer. Its `children` render the active page inside that shared structure.
+
+<!-- **Why use Server Components for these components?**   -->
+Server Components are a good fit because the pages display content without browser-only state or interaction. They can render on the server, keep client-side JavaScript smaller, while joining together as reusable React components.

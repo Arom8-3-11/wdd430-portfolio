@@ -36,7 +36,7 @@ export default function About() {
           <span className="block text-emerald-800">Learning by building.</span>
         </h1>
         <p className="mt-7 text-lg leading-8 text-slate-700">
-          I&apos;m a web development student exploring how thoughtful design
+          I&apos;m a software development student exploring how thoughtful design
           and solid engineering work together. This portfolio is a place to
           practice the Next.js App Router, create reusable server components,
           and share what I&apos;m learning along the way.

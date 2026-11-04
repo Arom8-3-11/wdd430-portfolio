@@ -9,9 +9,9 @@ const projects = [
     link: "https://github.com/Arom8-3-11/wdd430-portfolio",
   },
   {
-    title: "Galaci Studios Photography Portfolio",
+    title: "Galaci Studios",
     description:
-      "A multi-page photography portfolio featuring nature photography, with home, portfolio, and contact pages.",
+      "A photography portfolio website featuring a multi-page presentation of creative work.",
     technologies: ["HTML", "CSS", "JavaScript"],
     link: "https://github.com/Arom8-3-11/wdd231/tree/main/final",
   },
