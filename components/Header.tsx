@@ -1,4 +1,5 @@
 import Link from "next/link";
+import NavLinks from "@/components/NavLinks";
 
 export default function Header() {
   return (
@@ -10,26 +11,7 @@ export default function Header() {
         >
           WDD 430 <span className="text-emerald-800">/ Portfolio</span>
         </Link>
-        <nav aria-label="Main navigation">
-          <ul className="flex gap-2">
-            <li>
-              <Link
-                href="/"
-                className="inline-flex min-h-11 items-center rounded-full px-4 font-medium text-slate-700 transition-colors hover:bg-emerald-50 hover:text-emerald-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
-              >
-                Home
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/about"
-                className="inline-flex min-h-11 items-center rounded-full px-4 font-medium text-slate-700 transition-colors hover:bg-emerald-50 hover:text-emerald-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
-              >
-                About
-              </Link>
-            </li>
-          </ul>
-        </nav>
+        <NavLinks />
       </div>
     </header>
   );
