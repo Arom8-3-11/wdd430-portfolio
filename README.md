@@ -1,6 +1,6 @@
 # WDD 430 Portfolio
 
-A responsive portfolio built with the Next.js App Router, TypeScript, and Tailwind CSS. Pages and shared display components are Server Components, with small Client Components for active navigation and project API loading.
+A responsive portfolio built with the Next.js App Router, TypeScript, and Tailwind CSS. Project data is stored in PostgreSQL and rendered by Server Components, with Client Components for active navigation, search, and pagination.
 
 ## Run locally
 
@@ -11,17 +11,28 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000). The app includes the Home, About, Contact, and Projects routes. The greeting endpoint is available at [http://localhost:3000/api/hello](http://localhost:3000/api/hello).
 
+## Database setup
+
+Create a Neon Postgres database through the Vercel project Storage settings, connect it to this project, then pull the project environment variables locally:
+
+```bash
+vercel link
+vercel env pull .env.local
+```
+
+Confirm `.env.local` contains `POSTGRES_URL`. Environment files are ignored by Git. Run the SQL in [`lib/projects-schema.sql`](./lib/projects-schema.sql) in the Vercel database Query editor to create and seed the `projects` table.
+
 ## Project routes and API
 
-- `/projects` shows all projects, while `/projects/opensource` and `/projects/school` show filtered lists within a shared projects layout.
+- `/projects` supports URL-backed search and pagination (two projects per page), while `/projects/opensource` and `/projects/school` show filtered lists within a shared projects layout.
 - `/api/projects` returns all projects. Add `?type=opensource` or `?type=school` to filter by category.
 - `/api/projects/1` returns one project. Invalid IDs return `400`; unknown IDs return `404`.
-- Project data for the API is held in `lib/projects-db.ts` and can later be replaced with a database.
+- Project data and search queries are handled by parameterized PostgreSQL queries in `lib/projects-db.ts`.
 
 ## Assignment components
 
 - `Header`, `NavLinks`, `ProjectCard`, `ProjectList`, and `Footer` compose the shared portfolio UI. `NavLinks` uses `usePathname` to mark the active route.
-- `ProjectsFromApi` loads the portfolio project listings from the API.
+- Open-source and school project pages stream database-backed project lists with loading skeletons.
 - `SkillCard.tsx` displays a skill area, its description, and related technologies on the About page.
 
 ## Deployment

@@ -1,4 +1,19 @@
-import ProjectsFromApi from "@/components/ProjectsFromApi";
+import { Suspense } from "react";
+import ProjectList from "@/components/ProjectList";
+import ProjectListSkeleton from "@/components/ProjectListSkeleton";
+import { getProjects } from "@/lib/projects-db";
+import { connection } from "next/server";
+
+async function SchoolProjectList() {
+  await connection();
+  const projects = await getProjects("school");
+
+  if (projects.length === 0) {
+    return <p className="text-slate-700">No projects found.</p>;
+  }
+
+  return <ProjectList projects={projects} />;
+}
 
 export default function SchoolProjectsPage() {
   return (
@@ -13,7 +28,9 @@ export default function SchoolProjectsPage() {
         >
           School Projects
         </h1>
-        <ProjectsFromApi endpoint="/api/projects?type=school" />
+        <Suspense fallback={<ProjectListSkeleton />}>
+          <SchoolProjectList />
+        </Suspense>
       </section>
     </main>
   );

@@ -12,7 +12,7 @@ export async function GET(_request: Request, { params }: RouteContext) {
     return Response.json({ error: "Invalid project id" }, { status: 400 });
   }
 
-  const project = getProjectById(Number(id));
+  const project = await getProjectById(Number(id));
   if (!project) {
     return Response.json({ error: "Project not found" }, { status: 404 });
   }

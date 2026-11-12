@@ -1,6 +1,11 @@
-import ProjectsFromApi from "@/components/ProjectsFromApi";
+import ProjectList from "@/components/ProjectList";
+import { getProjects } from "@/lib/projects-db";
+import { connection } from "next/server";
 
-export default function OpenSourceProjectsPage() {
+export default async function OpenSourceProjectsPage() {
+  await connection();
+  const projects = await getProjects("opensource");
+
   return (
     <main className="mx-auto w-full max-w-6xl px-6 py-16 sm:px-10 sm:py-24">
       <section aria-labelledby="projects-title">
@@ -13,7 +18,11 @@ export default function OpenSourceProjectsPage() {
         >
           Open Source Projects
         </h1>
-        <ProjectsFromApi endpoint="/api/projects?type=opensource" />
+        {projects.length > 0 ? (
+          <ProjectList projects={projects} />
+        ) : (
+          <p className="text-slate-700">No projects found.</p>
+        )}
       </section>
     </main>
   );
